@@ -1,0 +1,5 @@
+name: fastapi-project-structure
+services:
+  placeholder:
+    image: alpine:3.21
+    command: ["sh", "-c", "echo 'TODO: replace local deploy placeholder'"]

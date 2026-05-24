@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastapi-project-structure"
+version = "0.1.0"
+description = "FastAPI structure best practice"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.13",
+    "asyncpg>=0.29",
+    "fastapi>=0.111",
+    "greenlet>=3.0",
+    "pydantic-settings>=2.0",
+    "psycopg2-binary>=2.9",
+    "redis>=5.0",
+    "sqlalchemy>=2.0.49",
+    "uvicorn[standard]>=0.30",
+    "va-events>=0.4.5",
+    "va-shared>=0.3.7",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "black>=26.3.1",
+    "httpx>=0.27",
+    "pytest>=8.3.5",
+    "ruff==0.15.10",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+fix = false
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+]
+line-length = 120
+target-version = "py311"
+src = ["app"]
+
+[tool.black]
+force-exclude = '''
+^/app/(db/migrations|api)/.*
+| pyproject.toml
+'''
+
+[tool.setuptools.packages.find]
+namespaces = true
+include = ["app*"]
+
+[[tool.uv.index]]
+name = "va"
+url = "https://va-gitlab.ru/api/v4/groups/7/-/packages/pypi/simple"
+explicit = true
+
+[tool.uv.sources]
+va-events = { index = "va" }
+va-shared = { index = "va" }
